@@ -12,17 +12,20 @@ var builder = DistributedApplication.CreateBuilder(args);
 // Real local/dev runs use Web's default (https) launch profile. AppHost.Tests
 // overrides this to "http" via the WEB_LAUNCH_PROFILE env var before it spins
 // up the app, since the local ASP.NET Core dev cert isn't trusted on CI runners.
-// Passing launchProfileName: null (rather than omitting the argument) sets
-// ExcludeLaunchProfile = true, which is not the same as the default -- so the
-// override only applies when the env var is actually set.
+// The override only applies when the env var is actually set: otherwise Web
+// starts with its default launch profile, as AddDotnetProject does without options.
 var webLaunchProfile = Environment.GetEnvironmentVariable("WEB_LAUNCH_PROFILE");
+
+// The path is relative to this project's folder: keep it in step with AppHost.csproj's ProjectReference to Web, which
+// builds Web before the AppHost.
+const string webProjectPath = "../Web/Web.csproj";
 if (string.IsNullOrEmpty(webLaunchProfile))
 {
-	builder.AddProject<Projects.Web>("web");
+	builder.AddDotnetProject("web", webProjectPath);
 }
 else
 {
-	builder.AddProject<Projects.Web>("web", launchProfileName: webLaunchProfile);
+	builder.AddDotnetProject("web", webProjectPath, options => options.LaunchProfileName = webLaunchProfile);
 }
 
 builder.Build().Run();
