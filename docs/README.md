@@ -142,6 +142,7 @@ notes) and then:
 
 | Version | Date | Title | Blog post |
 | ------- | ---- | ----- | --------- |
+| [v0.0.119](https://github.com/mpaulosky/TicketManager/releases/tag/v0.0.119) | 2026-11-29 | build(deps): Upgrade Aspire to 17.0.0 | [Post](https://github.com/mpaulosky/TicketManager/blob/main/docs/blogs/2026-11-29-pr-278-build-deps-upgrade-aspire-to-17-0-0.md) |
 | [v0.0.118](https://github.com/mpaulosky/TicketManager/releases/tag/v0.0.118) | 2026-11-18 | chore(deps): Bump Aspire to 13.6.5 for security advisories | [Post](https://github.com/mpaulosky/TicketManager/blob/main/docs/blogs/2026-11-18-pr-271-chore-deps-bump-aspire-to-13-6-5-for-security-advisories.md) |
 | [v0.0.117](https://github.com/mpaulosky/TicketManager/releases/tag/v0.0.117) | 2026-11-11 | chore: Re-apply the repo-ci-baseline Template | [Post](https://github.com/mpaulosky/TicketManager/blob/main/docs/blogs/2026-11-11-pr-266-chore-re-apply-the-repo-ci-baseline-template.md) |
 | [v0.0.116](https://github.com/mpaulosky/TicketManager/releases/tag/v0.0.116) | 2026-11-10 | chore: Re-apply the repo-ci-baseline Template | [Post](https://github.com/mpaulosky/TicketManager/blob/main/docs/blogs/2026-11-10-pr-263-chore-re-apply-the-repo-ci-baseline-template.md) |
@@ -151,7 +152,6 @@ notes) and then:
 | [v0.0.112](https://github.com/mpaulosky/TicketManager/releases/tag/v0.0.112) | 2026-10-26 | chore: Re-apply the repo-ci-baseline Template | [Post](https://github.com/mpaulosky/TicketManager/blob/main/docs/blogs/2026-10-26-pr-249-chore-re-apply-the-repo-ci-baseline-template.md) |
 | [v0.0.111](https://github.com/mpaulosky/TicketManager/releases/tag/v0.0.111) | 2026-10-26 | chore: Re-apply the repo-ci-baseline Template | [Post](https://github.com/mpaulosky/TicketManager/blob/main/docs/blogs/2026-10-26-pr-248-chore-re-apply-the-repo-ci-baseline-template.md) |
 | [v0.0.110](https://github.com/mpaulosky/TicketManager/releases/tag/v0.0.110) | 2026-10-26 | chore(sandcastle): Add GATE_SCRIPT and CHECK_PATHS to the repo config | [Post](https://github.com/mpaulosky/TicketManager/blob/main/docs/blogs/2026-10-26-pr-246-chore-sandcastle-add-gate-script-and-check-paths-to-the-repo-config.md) |
-| [v0.0.109](https://github.com/mpaulosky/TicketManager/releases/tag/v0.0.109) | 2026-10-26 | chore(sandcastle): Add the names the local review reads and deny Claude Code the ledgers and credential files | [Post](https://github.com/mpaulosky/TicketManager/blob/main/docs/blogs/2026-10-26-pr-244-chore-sandcastle-add-the-names-the-local-review-reads-and-deny-claude-code-the-ledgers-and-credential-files.md) |
 
 <!-- RELEASES_END -->
 
