@@ -30,3 +30,13 @@ if sandcastle_changed_since "$base"; then
 else
   echo "No Sandcastle or root package changes to check."
 fi
+
+# expose-dnx.sh, which prepare.sh runs in CI so the AppHost's build finds the
+# Aspire CLI bundle: its tests and prepare.sh's, when any of them changed.
+if [[ -z "$base" ]] || ! git diff --quiet --no-renames "$base" HEAD -- .github/ci/expose-dnx.sh .github/ci/prepare.sh .github/ci/tests/expose-dnx.test.sh .github/ci/tests/prepare.test.sh; then
+  echo "expose-dnx.sh and prepare.sh tests"
+  bash .github/ci/tests/expose-dnx.test.sh
+  bash .github/ci/tests/prepare.test.sh
+else
+  echo "No expose-dnx.sh or prepare.sh changes to test."
+fi

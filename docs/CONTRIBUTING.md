@@ -39,6 +39,9 @@ behavior to [Project Maintainer](mailto:matthew.paulosky@outlook.com)
    A branch that touches the Sandcastle code (`.sandcastle/`) or the root package files also needs Node 22.18 or later
    and pnpm (through `corepack enable`): the pre-push gate then type-checks and tests that code with
    `pnpm run check:sandcastle`. `.github/ci/sandcastle.sh` lists the paths.
+   Building the AppHost needs the Aspire CLI (`aspire` on `PATH`), or the .NET SDK's folder, which holds `dnx`, on
+   `PATH`: the build sets up the Aspire CLI bundle with `dnx aspire.cli` when there's no `aspire`, and fails with
+   ASPIRE009 without either. CI puts the SDK folder on `PATH` in `.github/ci/expose-dnx.sh`.
 4. Push your branch and open a Pull Request to `main` using the template.
 
 ## What should I know before I get started

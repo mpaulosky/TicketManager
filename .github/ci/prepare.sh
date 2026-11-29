@@ -51,8 +51,16 @@ sandcastle_tests() {
   run_sandcastle_tests
 }
 
+# The build job and the test jobs whose project references the AppHost build
+# it, and its build sets up the Aspire CLI bundle with dnx (see expose-dnx.sh).
+# Every job runs this, which changes nothing where dnx is already on PATH, so
+# a new test project that starts the AppHost needs no change here.
+expose_dnx() {
+  bash "$(dirname "${BASH_SOURCE[0]}")/expose-dnx.sh"
+}
+
 case "$job" in
-  build) install_pnpm_packages; sandcastle_tests ;;
-  test) : "$test_name"; install_pnpm_packages ;;
+  build) install_pnpm_packages; expose_dnx; sandcastle_tests ;;
+  test) : "$test_name"; install_pnpm_packages; expose_dnx ;;
   *) echo "prepare.sh: unknown job '$job'" >&2; exit 2 ;;
 esac
